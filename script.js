@@ -1,7 +1,6 @@
 const output = document.getElementById("output");
 const btn = document.getElementById("download-images-button");
 
-// Ensure #loading div exists in the DOM
 let loadingDiv = document.getElementById("loading");
 if (!loadingDiv) {
   loadingDiv = document.createElement("div");
@@ -11,7 +10,6 @@ if (!loadingDiv) {
   document.body.insertBefore(loadingDiv, output);
 }
 
-// Ensure #error div exists in the DOM
 let errorDiv = document.getElementById("error");
 if (!errorDiv) {
   errorDiv = document.createElement("div");
@@ -28,10 +26,12 @@ const images = [
 function downloadImage(image) {
   return new Promise((resolve, reject) => {
     const img = new Image();
-    img.src = image.url;
 
     img.onload = () => resolve(img);
     img.onerror = () => reject(new Error(`Failed to load image: ${image.url}`));
+
+    // Set src AFTER attaching handlers so cached images never miss onload
+    img.src = image.url;
   });
 }
 
