@@ -4,9 +4,9 @@ const loadingDiv = document.getElementById("loading");
 const errorDiv = document.getElementById("error");
 
 const images = [
-  { url: "https://picsum.photos" },
-  { url: "https://picsum.photos" },
-  { url: "https://picsum.photos" },
+  { url: "https://picsum.photos/536/354" },
+  { url: "https://picsum.photos/id/237/536/354" },
+  { url: "https://picsum.photos/seed/picsum/536/354" },
 ];
 
 function downloadImage(image) {
